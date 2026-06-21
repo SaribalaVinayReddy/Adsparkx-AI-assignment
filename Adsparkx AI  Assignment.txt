@@ -1,0 +1,386 @@
+﻿Adsparkx AI  Assignment
+Build a Persona-Adaptive Customer Support Agent
+Topic
+Persona-Aware Customer Support Agent using LLMs, RAG, and Human Escalation
+Level
+Intermediate — AI Engineering Intern
+Duration
+2-3  Days
+Language
+Python 3.11 or higher
+
+
+1. Assignment Overview
+You are required to build an intelligent customer support agent capable of adapting its responses based on the customer's persona.
+The system should automatically identify the type of customer interacting with it, retrieve relevant information from a knowledge base, generate an appropriate response in a suitable tone, and escalate the conversation to a human support representative when necessary.
+This assignment evaluates your understanding of LLM applications, Retrieval-Augmented Generation (RAG), prompt engineering, workflow orchestration, and human-in-the-loop AI systems.
+________________
+
+
+
+
+2. Objective
+By the end of this assignment, you must build a working AI-powered support agent that:
+* Detects customer personas from incoming messages
+* Supports at least three personas:
+   * Technical Expert
+   * Frustrated User
+   * Business Executive
+* Retrieves relevant information from a knowledge base
+* Adapts response style and tone according to the detected persona
+* Generates grounded responses using retrieved content
+* Escalates conversations to a human support agent when appropriate
+* Provides a structured handoff summary during escalation
+* Runs end-to-end through a command-line interface or web UI
+________________
+
+
+
+
+3. Knowledge Base Requirements
+You must create and include a customer support knowledge base consisting of:
+* 10–20 support articles, FAQs, troubleshooting guides, or policy documents
+* Documents may be PDF, TXT, DOCX, or Markdown
+* At least one document must be a PDF
+* Content should be realistic and meaningful
+* Documents must be committed under a /data or /docs directory
+Example domains:
+* SaaS Product Support
+* E-commerce Support
+* IT Helpdesk
+* Cloud Services
+* Banking Support
+* Telecom Support
+________________
+
+
+4. Technical Requirements
+Your implementation must include the following components.
+________________
+
+
+4.1 Persona Detection
+The system must classify users into one of the following personas:
+Technical Expert
+Characteristics:
+* Uses technical terminology
+* Requests logs, APIs, configurations
+* Wants detailed explanations
+Example:
+"Can you explain the API authentication failure and provide error details?"
+________________
+
+
+Frustrated User
+Characteristics:
+* Emotional language
+* Repeated complaints
+* Urgent requests
+Example:
+"I've tried everything and nothing works!"
+________________
+
+
+Business Executive
+Characteristics:
+* Outcome-focused
+* Interested in business impact
+* Prefers concise communication
+Example:
+"How does this issue impact operations and when will it be resolved?"
+________________
+
+
+The detected persona must be displayed in the application output.
+________________
+
+
+4.2 Knowledge Base Retrieval
+Implement a Retrieval-Augmented Generation (RAG) pipeline.
+The system must:
+* Load support documents
+* Chunk documents appropriately
+* Generate embeddings
+* Store embeddings in a vector database
+* Retrieve top-k relevant chunks based on user queries
+Chunk metadata should include:
+* Source document
+* Page number or section name
+________________
+
+
+4.3 Adaptive Response Generation
+The response tone must change according to the detected persona.
+Technical Expert
+Response style:
+* Detailed
+* Technical
+* Includes root cause analysis
+* Step-by-step troubleshooting
+________________
+
+
+Frustrated User
+Response style:
+* Empathetic
+* Simple language
+* Reassuring
+* Action-oriented
+________________
+
+
+Business Executive
+Response style:
+* Concise
+* Impact-focused
+* Minimal technical jargon
+* Includes estimated resolution guidance
+________________
+
+
+Responses must be generated only from retrieved knowledge base content.
+The model should not hallucinate information.
+________________
+
+
+4.4 Escalation Logic
+The system must escalate conversations when:
+* No relevant information is found
+* Retrieval confidence is low
+* User remains dissatisfied after multiple interactions
+* Billing, legal, or account-sensitive issues arise
+* The issue cannot be resolved using available documentation
+Escalation criteria must be configurable.
+
+
+
+
+
+
+________________
+
+
+4.5 Human Handoff Summary
+When escalation occurs, generate a structured summary containing:
+* Detected persona
+* User issue summary
+* Conversation history
+* Retrieved documents used
+* Actions already attempted
+* Recommended next steps
+Example:
+{
+  "persona": "Frustrated User",
+  "issue": "Unable to reset password",
+  "documents_used": [
+    "password_reset_guide.pdf"
+  ],
+  "attempted_steps": [
+    "Password reset",
+    "Browser cache clear"
+  ],
+  "recommendation": "Investigate account lock status"
+}
+________________
+
+
+4.6 User Interface
+At minimum:
+* Interactive command-line chatbot
+Bonus:
+* Streamlit UI
+* Gradio UI
+* Chat-style interface
+The interface must display:
+* User message
+* Detected persona
+* Retrieved sources
+* Generated response
+* Escalation status
+________________
+
+
+5. Suggested Tech Stack
+You may choose your own stack, but the following is recommended.
+Backend
+* Python 3.11+
+* FastAPI (optional)
+LLM
+Choose one:
+* OpenAI GPT-4o / GPT-5
+* Google Gemini
+* Anthropic Claude
+* Ollama (Local LLM)
+Agent Framework
+Choose one:
+* LangChain
+* LangGraph
+* LlamaIndex
+Embedding Models
+Choose one:
+* OpenAI Embeddings
+* Gemini Embeddings
+* Sentence Transformers
+* BGE Embeddings
+Vector Database
+Choose one:
+* FAISS
+* ChromaDB
+* Qdrant
+* Pinecone
+UI
+Choose one:
+* Streamlit
+* Gradio
+* CLI
+Storage (Optional)
+* SQLite
+* PostgreSQL
+* Redis
+________________
+
+
+6. Deliverables
+You must submit all of the following.
+#
+	Deliverable
+	Requirement
+	1
+	GitHub Repository
+	Public repository with source code and documentation
+	2
+	README.md
+	Detailed setup and architecture explanation
+	3
+	Knowledge Base Documents
+	Support documents used for retrieval
+	4
+	Screen Recording
+	3–8 minute demo video
+	________________
+
+
+7. README Requirements
+Your README must include:
+Project Overview
+Brief description of the support agent.
+Tech Stack
+List all tools and libraries with versions.
+Architecture Diagram
+Illustrate:
+User Query
+→ Persona Detection
+→ Retrieval
+→ Response Generation
+→ Escalation Check
+→ Human Handoff
+Persona Detection Strategy
+Explain:
+* Classification method
+* Prompt design
+* Rules used
+RAG Pipeline Design
+Explain:
+* Chunking strategy
+* Embedding model
+* Vector database choice
+* Retrieval strategy
+Escalation Logic
+Explain:
+* Escalation triggers
+* Confidence thresholds
+Setup Instructions
+Step-by-step installation guide.
+Environment Variables
+Document all required API keys.
+Example Queries
+Provide at least 5 examples.
+Known Limitations
+Describe current limitations and future improvements.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+________________
+
+
+8. Screen Recording Requirements
+Your recording (3–8 minutes) must show:
+1. Project structure overview
+2. Knowledge base ingestion process
+3. Persona detection examples
+4. Retrieval process
+5. Responses for all three personas
+6. At least 5 different user queries
+7. Escalation scenario demonstration
+8. Human handoff summary generation
+9. Explanation of one technical design decision
+________________
+
+
+9. Bonus Features (Optional)
+Additional credit may be awarded for:
+* Sentiment analysis
+* Multi-turn conversation memory
+* LangGraph workflow implementation
+* Agentic architecture with multiple agents
+* Feedback collection system
+* Confidence scoring
+* Dashboard with analytics
+* Human approval workflow
+
+
+
+
+
+
+
+
+
+
+
+
+________________
+
+
+10. Rules and Integrity
+Permitted
+* LangChain
+* LangGraph
+* LlamaIndex
+* OpenAI
+* Gemini
+* Claude
+* Ollama
+* AI coding assistants
+Not Permitted
+* Hardcoded responses
+* API keys committed to GitHub
+* Fake demonstrations
+* Pre-generated outputs
+Originality and understanding are valued more than complexity.
+________________
+
+
+11. Submission
+Submit:
+* GitHub Repository URL
+* Loom / Screen Recording URL
+Deadline: As communicated by the hiring team.
+Good luck. Build an AI support agent that demonstrates practical use of LLMs, retrieval systems, adaptive communication, and human-in-the-loop workflows.

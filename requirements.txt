@@ -1,0 +1,7 @@
+sentence-transformers>=2.2.2
+chromadb>=0.3.28
+pypdf>=3.0.0
+python-dotenv>=1.0.0
+click>=8.1.0
+tqdm>=4.64.0
+langchain>=0.1.0
